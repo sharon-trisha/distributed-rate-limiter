@@ -1,0 +1,6 @@
+@distributed_rate_limiter_HostAddress = http://localhost:5018
+
+GET {{distributed_rate_limiter_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
