@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("distributed-rate-limiter")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c4be0caf19d7d9a921a949f075d974efd4fcf3e")]
 [assembly: System.Reflection.AssemblyProductAttribute("distributed-rate-limiter")]
 [assembly: System.Reflection.AssemblyTitleAttribute("distributed-rate-limiter")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
