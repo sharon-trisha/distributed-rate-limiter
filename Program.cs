@@ -1,3 +1,4 @@
+using Confluent.Kafka;
 
 namespace distributed_rate_limiter
 {
@@ -7,16 +8,24 @@ namespace distributed_rate_limiter
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
+            // Add services
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            // Register Kafka Producer
+            var producerConfig = new ProducerConfig
+            {
+                BootstrapServers = "localhost:9092"
+            };
+
+            builder.Services.AddSingleton<IProducer<string, string>>(
+                new ProducerBuilder<string, string>(producerConfig).Build()
+            );
+
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // Middleware
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -24,10 +33,7 @@ namespace distributed_rate_limiter
             }
 
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
-
             app.MapControllers();
 
             app.Run();
